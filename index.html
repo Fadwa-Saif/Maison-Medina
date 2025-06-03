@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maison Medina - Cuisine Marocaine Authentique</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MAISON MEDINA</h1>
+                <span class="nav-subtitle">CUISINE MAROCAINE AUTHENTIQUE</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link active">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="menu.html" class="nav-link">Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a href="recipes.html" class="nav-link">Recettes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <a href="login.html" class="admin-link" id="adminLink">Admin</a>
+            </div>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-background">
+            <div class="hero-overlay"></div>
+            <img src="dar-zellij-8-1-1920x900-min.jpg" alt="Restaurant Maison Medina" class="hero-image">
+        </div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="title-line">Bienvenue à</span>
+                    <span class="title-line main-title">Maison Medina</span>
+                </h1>
+                <p class="hero-description">
+                    Découvrez l'authenticité de la cuisine marocaine dans un cadre traditionnel et chaleureux. 
+                    Une expérience culinaire unique qui vous transportera au cœur de Marrakech.
+                </p>
+                <div class="hero-buttons">
+                    <a href="menu.html" class="btn btn-primary">Découvrir notre menu</a>
+                    <button class="btn btn-secondary" onclick="openModal('reservationModal')">Réserver une table</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Cuisine Authentique</h3>
+                    <p>Des recettes traditionnelles transmises de génération en génération</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Ambiance Traditionnelle</h3>
+                    <p>Un décor inspiré des riads marocains pour une expérience immersive</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Chef Expérimenté</h3>
+                    <p>Notre chef marocain apporte son expertise et sa passion dans chaque plat</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Menu Preview -->
+    <section class="menu-preview">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Aperçu du Menu</h2>
+                <p class="section-subtitle">Quelques-unes de nos spécialités</p>
+            </div>
+            <div class="quick-menu-grid">
+                <div class="quick-menu-item">
+                    <h4>Tajine d'Agneau aux Pruneaux <span class="price">280 mad</span></h4>
+                    <p>Agneau tendre mijoté avec des pruneaux et des amandes</p>
+                </div>
+                <div class="quick-menu-item">
+                    <h4>Couscous Royal <span class="price">320 mad</span></h4>
+                    <p>Agneau, poulet, merguez et légumes variés</p>
+                </div>
+                <div class="quick-menu-item">
+                    <h4>Brochettes d'Agneau <span class="price">250 mad</span></h4>
+                    <p>Agneau mariné aux épices, grillé au feu de bois</p>
+                </div>
+            </div>
+            <div class="text-center">
+                <a href="menu.html" class="btn btn-primary">Voir le menu complet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>MAISON MEDINA</h3>
+                    <p>Cuisine Marocaine Authentique</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="recipes.html">Recettes</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Maison Medina. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reservation Modal -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('reservationModal')">&times;</span>
+            <h2>Réservation</h2>
+            <form onsubmit="handleReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Heure</label>
+                        <input type="time" name="time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nombre de personnes</label>
+                    <select name="guests" required>
+                        <option value="">Sélectionner</option>
+                        <option value="1">1 personne</option>
+                        <option value="2">2 personnes</option>
+                        <option value="3">3 personnes</option>
+                        <option value="4">4 personnes</option>
+                        <option value="5">5 personnes</option>
+                        <option value="6+">6+ personnes</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Confirmer la réservation</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

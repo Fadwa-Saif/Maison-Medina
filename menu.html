@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu - Maison Medina</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Exact print-style layout for menu items */
+        .menu-content {
+            background-color: white;
+            padding: 40px 0;
+        }
+        
+        .category {
+            margin-bottom: 25px;
+        }
+        
+        .category h3 {
+            color: #d4a574;
+            border-bottom: 1px solid #d4a574;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .item {
+            margin-bottom: 10px;
+        }
+        
+        .item-name {
+            font-weight: bold;
+        }
+        
+        .price {
+            float: right;
+            color: #d4a574;
+        }
+        
+        .description {
+            font-style: italic;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        /* Print button styling */
+        .print-btn-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MAISON MEDINA</h1>
+                <span class="nav-subtitle">CUISINE MAROCAINE AUTHENTIQUE</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                </li>
+                <li class="nav-item">
+                    <a href="menu.html" class="nav-link active">Menu</a>
+                </li>
+                <li class="nav-item">
+                    <a href="recipes.html" class="nav-link">Recettes</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="nav-actions">
+                <button class="reservation-btn" onclick="openModal('reservationModal')">RÉSERVATION</button>
+                <a href="login.html" class="admin-link" id="adminLink">Admin</a>
+            </div>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Notre Menu</h1>
+            <p class="page-subtitle">Découvrez nos spécialités marocaines authentiques</p>
+        </div>
+    </section>
+
+    <!-- Menu Content -->
+    <section class="menu-content">
+        <div class="container">
+            <div class="print-btn-container">
+                <button class="btn btn-secondary print-btn" onclick="printMenu()">
+                    <span>🖨️</span> Imprimer le menu
+                </button>
+            </div>
+            
+            <!-- Menu will be loaded here -->
+            <div id="menuItems">
+                <!-- Menu categories and items will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>MAISON MEDINA</h3>
+                    <p>Cuisine Marocaine Authentique</p>
+                </div>
+                <div class="footer-links">
+                    <a href="index.html">Accueil</a>
+                    <a href="menu.html">Menu</a>
+                    <a href="recipes.html">Recettes</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Maison Medina. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reservation Modal -->
+    <div class="modal" id="reservationModal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('reservationModal')">&times;</span>
+            <h2>Réservation</h2>
+            <form onsubmit="handleReservation(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom</label>
+                        <input type="text" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Téléphone</label>
+                        <input type="tel" name="phone" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Heure</label>
+                        <input type="time" name="time" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nombre de personnes</label>
+                    <select name="guests" required>
+                        <option value="">Sélectionner</option>
+                        <option value="1">1 personne</option>
+                        <option value="2">2 personnes</option>
+                        <option value="3">3 personnes</option>
+                        <option value="4">4 personnes</option>
+                        <option value="5">5 personnes</option>
+                        <option value="6+">6+ personnes</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Confirmer la réservation</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="menu.js"></script>
+</body>
+</html>

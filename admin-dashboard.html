@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Maison Medina</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Admin Navigation -->
+    <nav class="navbar admin-navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>MAISON MEDINA</h1>
+                <span class="nav-subtitle">ADMINISTRATION</span>
+            </div>
+            <div class="admin-nav-actions">
+                <span class="admin-welcome">Bienvenue, Admin</span>
+                <a href="index.html" class="btn btn-secondary">Voir le site</a>
+                <button class="btn btn-danger" onclick="logout()">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="sidebar-menu">
+                <div class="menu-item active" onclick="showSection('recipes')">
+                    <span>Gestion des Recettes</span>
+                </div>
+                <div class="menu-item" onclick="showSection('reservations')">
+                    <span>Réservations</span>
+                </div>
+                <div class="menu-item" onclick="showSection('messages')">
+                    <span>Messages</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <!-- Recipes Management Section -->
+            <section id="recipes-section" class="admin-section active">
+                <div class="section-header">
+                    <h2>Gestion des Recettes</h2>
+                    <button class="btn btn-primary" onclick="openModal('addRecipeModal')">
+                        <span>+</span> Ajouter une recette
+                    </button>
+                </div>
+                
+                <div class="recipes-table">
+                    <div class="table-header">
+                        <div class="table-row">
+                            <div class="table-cell">Nom</div>
+                            <div class="table-cell">Temps Prep.</div>
+                            <div class="table-cell">Temps Cuisson</div>
+                            <div class="table-cell">Actions</div>
+                        </div>
+                    </div>
+                    <div class="table-body" id="recipesTableBody">
+                        <!-- Recipes will be loaded here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reservations Section -->
+            <section id="reservations-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Réservations</h2>
+                </div>
+                <div class="reservations-list" id="reservationsList">
+                    <p class="no-data">Aucune réservation pour le moment.</p>
+                </div>
+            </section>
+
+            <!-- Messages Section -->
+            <section id="messages-section" class="admin-section">
+                <div class="section-header">
+                    <h2>Messages de Contact</h2>
+                </div>
+                <div class="messagesList" id="messagesList">
+                    <p class="no-data">Aucun message pour le moment.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add/Edit Recipe Modal -->
+    <div class="modal" id="addRecipeModal">
+        <div class="modal-content modal-large">
+            <span class="close" onclick="closeModal('addRecipeModal')">&times;</span>
+            <h2 id="recipeModalTitle">Ajouter une recette</h2>
+            <form onsubmit="handleRecipeForm(event)">
+                <input type="hidden" id="recipeId" name="id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nom de la recette</label>
+                        <input type="text" id="recipeName" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Catégorie</label>
+                        <select id="recipeCategory" name="category" required>
+                            <option value="">Sélectionner</option>
+                            <option value="tajines">Tajines</option>
+                            <option value="couscous">Couscous</option>
+                            <option value="grillades">Grillades</option>
+                            <option value="desserts">Desserts</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="recipeDescription" name="description" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Ingrédients (un par ligne)</label>
+                    <textarea id="recipeIngredients" name="ingredients" rows="5" required placeholder="Ex: 500g d'agneau&#10;2 oignons&#10;1 cuillère à café de cannelle"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Instructions (étapes séparées par des numéros)</label>
+                    <textarea id="recipeInstructions" name="instructions" rows="6" required placeholder="1. Couper la viande en morceaux&#10;2. Faire revenir les oignons&#10;3. Ajouter la viande et les épices"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Temps de préparation (minutes)</label>
+                        <input type="number" id="recipePrepTime" name="prepTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Temps de cuisson (minutes)</label>
+                        <input type="number" id="recipeCookTime" name="cookTime" required>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Sauvegarder</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
